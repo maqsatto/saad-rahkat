@@ -1,0 +1,154 @@
+---
+import Icons from './Icons.astro';
+import LangSwitch from './LangSwitch.astro';
+import type { Lang } from '../lib/i18n';
+import type { Partner } from '../lib/site';
+import { homeAnchor, homePath } from '../lib/urls';
+
+interface Props {
+  lang: Lang;
+  t: any;
+  partner: Partner;
+}
+
+const { lang, t, partner } = Astro.props;
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { key: 'about', href: homeAnchor(lang, 'about') },
+  { key: 'catalog', href: homeAnchor(lang, 'catalog') },
+  { key: 'reviews', href: homeAnchor(lang, 'reviews') },
+  { key: 'partner', href: homeAnchor(lang, 'partner') },
+  { key: 'contact', href: homeAnchor(lang, 'contact') },
+] as const;
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a class="brand" href={homePath(lang)}>
+      <img
+        class="brand__logo"
+        src="/images/saad-logo.svg"
+        alt=""
+        width="49"
+        height="55"
+        aria-hidden="true"
+      />
+      <span class="brand__text">
+        <span class="brand__word">SAAD</span>
+        <span class="brand__sub">SAAD PARTNER</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label={t.nav.menu}>
+      {
+        navItems.map((item) => (
+          <a class="site-nav__link" href={item.href}>
+            {t.nav[item.key]}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <LangSwitch lang={lang} label={t.a11y.language} />
+      <button
+        class="icon-btn menu-toggle"
+        type="button"
+        data-menu-open
+        aria-label={t.a11y.openMenu}
+        aria-haspopup="dialog"
+        aria-controls="menu-dialog"
+      >
+        <Icons name="menu" />
+      </button>
+      <button
+        class="icon-btn"
+        type="button"
+        data-cart-open
+        aria-label={t.a11y.openCart}
+        aria-haspopup="dialog"
+        aria-controls="cart-dialog"
+      >
+        <Icons name="cart" />
+        <span class="cart-count" data-cart-count aria-hidden="true" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="menu-dialog" id="menu-dialog" aria-labelledby="menu-title">
+  <div class="menu-panel">
+    <div class="menu-panel__top">
+      <a class="brand" href={homePath(lang)} data-menu-close>
+        <img
+          class="brand__logo"
+          src="/images/saad-logo.svg"
+          alt=""
+          width="49"
+          height="55"
+          aria-hidden="true"
+        />
+        <span class="brand__text">
+          <span class="brand__word">SAAD</span>
+          <span class="brand__sub">SAAD PARTNER</span>
+        </span>
+      </a>
+      <button
+        class="menu-close"
+        type="button"
+        data-menu-close
+        aria-label={t.a11y.closeMenu}
+      >
+        <Icons name="close" />
+      </button>
+    </div>
+
+    <h2 class="sr-only" id="menu-title">{t.nav.menu}</h2>
+    <nav class="menu-nav" aria-label={t.nav.menu}>
+      {
+        [
+          { key: 'about', href: homeAnchor(lang, 'about') },
+          { key: 'catalog', href: homeAnchor(lang, 'catalog') },
+          { key: 'reviews', href: homeAnchor(lang, 'reviews') },
+          { key: 'videos', href: homeAnchor(lang, 'videos') },
+          { key: 'partner', href: homeAnchor(lang, 'partner') },
+          { key: 'faq', href: homeAnchor(lang, 'faq') },
+          { key: 'contact', href: homeAnchor(lang, 'contact') },
+        ].map((item, index) => (
+          <a href={item.href} data-menu-close>
+            <span>{t.nav[item.key as keyof typeof t.nav] ?? item.key}</span>
+            <span class="menu-nav__num">{String(index + 1).padStart(2, '0')}</span>
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="menu-panel__foot">
+      <a class="btn btn--gold btn--full" href={homeAnchor(lang, 'contact')} data-menu-close>
+        <Icons name="whatsapp" size={16} />
+        {t.contact.whatsapp}
+      </a>
+      <div class="menu-contact">
+        <a href={`https://wa.me/${partner.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">
+          {partner.phoneDisplay}
+        </a>
+        {
+          partner.instagram && (
+            <a href={`https://www.instagram.com/${partner.instagram}/`} target="_blank" rel="noopener">
+              @{partner.instagram}
+            </a>
+          )
+        }
+      </div>
+      <div class="menu-lang">
+        <a href={`/ru${pathname.replace(/^\/(ru|kk)/, '')}`} aria-current={lang === 'ru' ? 'true' : undefined}>
+          РУССКИЙ
+        </a>
+        <a href={`/kk${pathname.replace(/^\/(ru|kk)/, '')}`} aria-current={lang === 'kk' ? 'true' : undefined}>
+          ҚАЗАҚША
+        </a>
+      </div>
+    </div>
+  </div>
+</dialog>

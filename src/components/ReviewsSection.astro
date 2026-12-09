@@ -1,0 +1,42 @@
+---
+import BotanicalBranch from './BotanicalBranch.astro';
+import type { Lang } from '../lib/i18n';
+import type { Review } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  t: any;
+  reviews: Review[];
+}
+
+const { lang, t, reviews } = Astro.props;
+---
+
+<section class="section section--forest reviews" id="reviews" aria-labelledby="reviews-title">
+  <BotanicalBranch class="reviews__ornament" />
+  <div class="container">
+    <div class="reviews__head">
+      <div class="reveal">
+        <p class="eyebrow">{t.reviews.eyebrow}</p>
+        <h2 id="reviews-title">{t.reviews.title}</h2>
+        <p class="lead" style="margin-top: 14px;">{t.reviews.lead}</p>
+      </div>
+    </div>
+
+    <div class="reviews__grid">
+      {
+        reviews.map((review) => (
+          <figure class="review">
+            <blockquote class="review__quote">{review.text[lang]}</blockquote>
+            <figcaption class="review__meta">
+              <span class="review__name">{review.name[lang]}</span>
+              <span class="review__product">{review.product}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <p class="reviews__disclaimer">{t.reviews.disclaimer}</p>
+  </div>
+</section>

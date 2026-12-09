@@ -1,0 +1,134 @@
+---
+import Icons from './Icons.astro';
+import type { Lang } from '../lib/i18n';
+import { instagramLink, waLink } from '../lib/i18n';
+import type { Partner } from '../lib/site';
+import { homeAnchor, homePath } from '../lib/urls';
+
+interface Props {
+  lang: Lang;
+  t: any;
+  partner: Partner;
+}
+
+const { lang, t, partner } = Astro.props;
+const year = new Date().getFullYear();
+const greeting = t.contact.waText;
+
+const nav = [
+  { key: 'about', href: homeAnchor(lang, 'about') },
+  { key: 'catalog', href: homeAnchor(lang, 'catalog') },
+  { key: 'reviews', href: homeAnchor(lang, 'reviews') },
+  { key: 'videos', href: homeAnchor(lang, 'videos') },
+  { key: 'partner', href: homeAnchor(lang, 'partner') },
+  { key: 'faq', href: homeAnchor(lang, 'faq') },
+  { key: 'contact', href: homeAnchor(lang, 'contact') },
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href={homePath(lang)}>
+          <img
+            class="brand__logo"
+            src="/images/saad-logo.svg"
+            alt=""
+            width="49"
+            height="55"
+            aria-hidden="true"
+          />
+          <span class="brand__text">
+            <span class="brand__word">SAAD</span>
+            <span class="brand__sub">SAAD PARTNER</span>
+          </span>
+        </a>
+        <p class="footer__tagline">{t.footer.tagline}</p>
+        <p class="footer__about">{t.footer.about}</p>
+      </div>
+
+      <div>
+        <h4>{t.nav.menu}</h4>
+        <nav class="footer__links" aria-label={t.nav.menu}>
+          {
+            nav.map((item) => (
+              <a href={item.href}>{t.nav[item.key]}</a>
+            ))
+          }
+        </nav>
+      </div>
+
+      <div>
+        <h4>{t.contact.socialLabel}</h4>
+        <div class="footer__links">
+          <a
+            href={waLink(partner.whatsapp, greeting)}
+            target="_blank"
+            rel="noopener"
+            aria-label={t.a11y.whatsapp}
+          >
+            <Icons name="whatsapp" size={13} />
+            WhatsApp
+            <Icons name="external" size={12} />
+          </a>
+          {
+            partner.instagram && (
+              <a
+                href={instagramLink(partner.instagram)}
+                target="_blank"
+                rel="noopener"
+                aria-label={t.a11y.instagram}
+              >
+                <Icons name="instagram" size={13} />
+                Instagram
+                <Icons name="external" size={12} />
+              </a>
+            )
+          }
+          {
+            partner.telegram && (
+              <a
+                href={`https://t.me/${partner.telegram.replace(/^@/, '')}`}
+                target="_blank"
+                rel="noopener"
+                aria-label={t.a11y.telegram}
+              >
+                <Icons name="telegram" size={13} />
+                Telegram
+                <Icons name="external" size={12} />
+              </a>
+            )
+          }
+          {
+            partner.referralUrl && (
+              <a
+                href={partner.referralUrl}
+                target="_blank"
+                rel="noopener"
+                aria-label={t.a11y.referral}
+              >
+                <Icons name="leaf" size={13} />
+                {t.contact.register}
+                <Icons name="external" size={12} />
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div>
+        <p class="footer__disclaimer">{t.footer.disclaimer}</p>
+        <p class="footer__disclaimer" style="margin-top: 8px;">{t.footer.privacyNote}</p>
+      </div>
+      <div class="footer__meta">
+        <span>© {year} {partner.name[lang]}. {t.footer.rights}</span>
+        <a href={partner.officialSite} target="_blank" rel="noopener">
+          {t.footer.official} ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

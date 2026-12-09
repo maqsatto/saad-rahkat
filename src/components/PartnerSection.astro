@@ -1,0 +1,86 @@
+---
+import Icons from './Icons.astro';
+import BotanicalBranch from './BotanicalBranch.astro';
+import { waLink } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+import type { Partner } from '../lib/site';
+import { homeAnchor } from '../lib/urls';
+
+interface Props {
+  lang: Lang;
+  t: any;
+  partner: Partner;
+}
+
+const { lang, t, partner } = Astro.props;
+const hasReferral = /^https:\/\//.test(partner.referralUrl || '');
+---
+
+<section class="section section--forest partner-section" id="partner" aria-labelledby="partner-title">
+  <BotanicalBranch class="partner-section__ornament" />
+  <div class="container">
+    <div class="partner-section__grid">
+      <div class="reveal">
+        <p class="eyebrow">{t.partner.eyebrow}</p>
+        <h2 class="partner-section__title" id="partner-title">{t.partner.title}</h2>
+        <p class="partner-section__lead">{t.partner.lead}</p>
+      </div>
+
+      <div class="benefit-list">
+        {
+          t.partner.benefits.map((benefit: { number: string; title: string; text: string }) => (
+            <article class="benefit">
+              <span class="benefit__number">{benefit.number}</span>
+              <div>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="partner-section__bottom">
+      <div>
+        <h3 class="serif" style="font-size: clamp(1.4rem, 2vw, 1.8rem);">{t.partner.stepsTitle}</h3>
+        <ol class="partner-section__steps" style="margin-top: 20px;">
+          {
+            t.partner.steps.map((step: string, index: number) => (
+              <li class="partner-step">
+                <span class="partner-step__number">{String(index + 1).padStart(2, '0')}</span>
+                <p>{step}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <div class="partner-section__actions">
+        {
+          hasReferral ? (
+            <a class="btn btn--gold btn--full" href={partner.referralUrl} target="_blank" rel="noopener">
+              {t.partner.cta}
+              <Icons name="arrow-up-right" size={16} />
+            </a>
+          ) : (
+            <a class="btn btn--gold btn--full" href={homeAnchor(lang, 'contact')}>
+              {t.partner.cta}
+              <Icons name="arrow" size={16} />
+            </a>
+          )
+        }
+        <a
+          class="btn btn--ghost-light btn--full"
+          href={waLink(partner.whatsapp, t.partner.waText)}
+          target="_blank"
+          rel="noopener"
+        >
+          <Icons name="whatsapp" size={16} />
+          {t.partner.ctaSecondary}
+        </a>
+        <p class="partner-section__note">{t.partner.note}</p>
+      </div>
+    </div>
+  </div>
+</section>

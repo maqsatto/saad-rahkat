@@ -1,0 +1,99 @@
+---
+import Icons from './Icons.astro';
+import { formatPrice } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+import {
+  getProductCategoryName,
+  productImage,
+  productImageAvif,
+  type Product,
+} from '../lib/site';
+
+interface Props {
+  product: Product;
+  lang: Lang;
+  t: any;
+  eager?: boolean;
+  index?: number;
+  hidden?: boolean;
+}
+
+const { product, lang, t, eager = false, index, hidden = false } = Astro.props;
+const name = product.name[lang];
+const category = getProductCategoryName(product, lang);
+const searchText = `${product.name.ru} ${product.name.kk} ${category}`.toLowerCase();
+---
+
+<article
+  class="product-card"
+  data-product
+  data-product-id={product.id}
+  data-category={product.category}
+  data-search={searchText}
+  data-index={index}
+  hidden={hidden}
+>
+  <button
+    class="product-card__media"
+    type="button"
+    data-product-open
+    data-product-id={product.id}
+    aria-haspopup="dialog"
+    aria-label={`${t.product.details}: ${name}`}
+  >
+    <picture>
+      <source
+        type="image/avif"
+        srcset={`${productImageAvif(product.image, 600)} 600w, ${productImageAvif(product.image, 1200)} 1200w`}
+        sizes="(max-width: 480px) 124px, (max-width: 720px) 45vw, (max-width: 1120px) 30vw, 300px"
+      />
+      <source
+        type="image/webp"
+        srcset={`${productImage(product.image, 600)} 600w, ${productImage(product.image, 1200)} 1200w`}
+        sizes="(max-width: 480px) 124px, (max-width: 720px) 45vw, (max-width: 1120px) 30vw, 300px"
+      />
+      <img
+        src={productImage(product.image, 600)}
+        alt={name}
+        width="600"
+        height="600"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </picture>
+  </button>
+
+  <div class="product-card__body">
+    <span class="product-card__category">{category}</span>
+    <h3 class="product-card__name">
+      <button
+        type="button"
+        data-product-open
+        data-product-id={product.id}
+        aria-haspopup="dialog"
+      >
+        {name}
+      </button>
+    </h3>
+    {product.description && <p class="product-card__desc">{product.description[lang]}</p>}
+    <div class="product-card__foot">
+      <span class="product-card__price">{formatPrice(product.price, lang)}</span>
+      <button
+        class="quick-add"
+        type="button"
+        data-add
+        data-id={product.id}
+        data-slug={product.slug}
+        data-name={name}
+        data-name-ru={product.name.ru}
+        data-name-kk={product.name.kk}
+        data-price={product.price}
+        data-image={productImage(product.image, 600)}
+        aria-label={`${t.product.add}: ${name}`}
+      >
+        <Icons name="plus" size={13} />
+        <span>{t.product.addShort}</span>
+      </button>
+    </div>
+  </div>
+</article>

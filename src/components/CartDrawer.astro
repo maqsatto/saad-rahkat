@@ -1,0 +1,91 @@
+---
+import Icons from './Icons.astro';
+import type { Lang } from '../lib/i18n';
+import { homeAnchor } from '../lib/urls';
+
+interface Props {
+  lang: Lang;
+  t: any;
+}
+
+const { lang, t } = Astro.props;
+---
+
+<dialog class="cart-dialog" id="cart-dialog" aria-labelledby="cart-title">
+  <div class="cart-panel">
+    <header class="cart-panel__head">
+      <h2 id="cart-title">{t.cart.title}</h2>
+      <button class="cart-close" type="button" data-cart-close aria-label={t.a11y.closeCart}>
+        <Icons name="close" />
+      </button>
+    </header>
+
+    <div class="cart-panel__body">
+      <div class="cart-empty" data-cart-empty>
+        <Icons name="leaf" size={44} />
+        <h3>{t.cart.empty}</h3>
+        <p>{t.cart.emptyHint}</p>
+        <a class="btn btn--light" href={homeAnchor(lang, 'catalog')} data-cart-close>
+          {t.cart.browse}
+          <Icons name="arrow" size={16} />
+        </a>
+      </div>
+      <ul class="cart-list" data-cart-items></ul>
+    </div>
+
+    <footer class="cart-panel__foot" data-cart-footer hidden>
+      <div class="cart-total">
+        <span>{t.cart.total}</span>
+        <strong data-cart-total>0 ₸</strong>
+      </div>
+      <p class="cart-price-note">{t.cart.priceNote}</p>
+
+      <div class="cart-fields">
+        <div class="cart-field">
+          <label for="cart-name">{t.cart.nameLabel}</label>
+          <input
+            id="cart-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder={t.cart.namePlaceholder}
+            data-cart-name
+          />
+        </div>
+        <div class="cart-field">
+          <label for="cart-city">{t.cart.cityLabel}</label>
+          <input
+            id="cart-city"
+            name="city"
+            type="text"
+            autocomplete="address-level2"
+            placeholder={t.cart.cityPlaceholder}
+            data-cart-city
+          />
+        </div>
+        <div class="cart-field cart-field--full">
+          <label for="cart-comment">{t.cart.commentLabel}</label>
+          <input
+            id="cart-comment"
+            name="comment"
+            type="text"
+            placeholder={t.cart.commentPlaceholder}
+            data-cart-comment
+          />
+        </div>
+      </div>
+
+      <a
+        class="btn btn--full"
+        href="#"
+        target="_blank"
+        rel="noopener"
+        data-cart-order
+      >
+        <Icons name="whatsapp" size={17} />
+        {t.cart.order}
+      </a>
+      <button class="cart-clear" type="button" data-cart-clear>{t.cart.clear}</button>
+    </footer>
+  </div>
+</dialog>

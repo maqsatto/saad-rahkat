@@ -1,0 +1,32 @@
+---
+import Icons from './Icons.astro';
+import type { Partner } from '../lib/site';
+import { waLink } from '../lib/i18n';
+
+interface Props {
+  t: any;
+  partner: Partner;
+}
+
+const { t, partner } = Astro.props;
+---
+
+<dialog class="video-dialog" id="video-dialog" aria-labelledby="video-title">
+  <div class="video-dialog__inner">
+    <button class="video-close" type="button" data-video-close aria-label={t.videos.close}>
+      <Icons name="close" />
+    </button>
+    <video controls playsinline preload="none" data-video-player></video>
+    <p class="video-dialog__title" id="video-title" data-video-title></p>
+  </div>
+</dialog>
+
+<a
+  class="wa-float"
+  href={waLink(partner.whatsapp, t.hero.waText)}
+  target="_blank"
+  rel="noopener"
+  aria-label={t.a11y.whatsapp}
+>
+  <Icons name="whatsapp" size={26} />
+</a>

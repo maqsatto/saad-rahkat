@@ -1,0 +1,42 @@
+{
+  "_note": "Video files and posters provided with the reference partner project. Replace with the partner's own or official SAAD videos if needed.",
+  "items": [
+    {
+      "id": "r1",
+      "title": { "ru": "Живая хлорелла", "kk": "Тірі хлорелла" },
+      "poster": "/media/videos/r1.webp",
+      "src": "/media/videos/r1.mp4",
+      "featured": true
+    },
+    {
+      "id": "r2",
+      "title": { "ru": "Косметолог о хлорелле", "kk": "Косметолог хлорелла туралы" },
+      "poster": "/media/videos/r2.webp",
+      "src": "/media/videos/r2.mp4"
+    },
+    {
+      "id": "r3",
+      "title": { "ru": "Хлорелла — кому нужна?", "kk": "Хлорелла — кімге керек?" },
+      "poster": "/media/videos/r3.webp",
+      "src": "/media/videos/r3.mp4"
+    },
+    {
+      "id": "r8",
+      "title": { "ru": "Чай Long Life", "kk": "Long Life шайы" },
+      "poster": "/media/videos/r8.webp",
+      "src": "/media/videos/r8.mp4"
+    },
+    {
+      "id": "r9",
+      "title": { "ru": "Халал-сертификаты", "kk": "Халал сертификаттары" },
+      "poster": "/media/videos/r9.webp",
+      "src": "/media/videos/r9.mp4"
+    },
+    {
+      "id": "r10",
+      "title": { "ru": "Цистанхе из Казахстана", "kk": "Қазақстаннан сұңғыла" },
+      "poster": "/media/videos/r10.webp",
+      "src": "/media/videos/r10.mp4"
+    }
+  ]
+}

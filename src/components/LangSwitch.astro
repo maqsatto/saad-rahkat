@@ -1,0 +1,28 @@
+---
+import { languages } from '../lib/i18n';
+import { alternatePath } from '../lib/urls';
+
+interface Props {
+  lang: 'ru' | 'kk';
+  label: string;
+  class?: string;
+}
+
+const { lang, label, class: className } = Astro.props;
+---
+
+<nav class:list={['lang-switch', className]} aria-label={label}>
+  {
+    languages.map((code) => (
+      <a
+        class="lang-switch__link"
+        href={alternatePath(Astro.url.pathname, code)}
+        hreflang={code === 'kk' ? 'kk-KZ' : 'ru-KZ'}
+        lang={code}
+        aria-current={code === lang ? 'true' : undefined}
+      >
+        {code === 'ru' ? 'РУС' : 'ҚАЗ'}
+      </a>
+    ))
+  }
+</nav>

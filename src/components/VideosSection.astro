@@ -1,0 +1,59 @@
+---
+import Icons from './Icons.astro';
+import type { Lang } from '../lib/i18n';
+import type { Video } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  t: any;
+  videos: Video[];
+}
+
+const { lang, t, videos } = Astro.props;
+const ordered = [...videos].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+---
+
+<section class="section videos" id="videos" aria-labelledby="videos-title">
+  <div class="container">
+    <div class="videos__head">
+      <div class="reveal">
+        <p class="eyebrow">{t.videos.eyebrow}</p>
+        <h2 id="videos-title">{t.videos.title}</h2>
+        <p class="lead" style="margin-top: 14px; max-width: 52ch;">{t.videos.lead}</p>
+      </div>
+      <p class="videos__note">{t.videos.note}</p>
+    </div>
+
+    <div class="video-row" role="list">
+      {
+        ordered.map((video) => (
+          <button
+            class="video-card"
+            type="button"
+            role="listitem"
+            data-video-open
+            data-src={video.src}
+            data-poster={video.poster}
+            data-title={video.title[lang]}
+            aria-label={`${t.videos.play}: ${video.title[lang]}`}
+          >
+            <span class="video-card__poster">
+              <img
+                src={video.poster}
+                alt=""
+                width="720"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="video-card__play">
+                <Icons name="play" size={17} />
+              </span>
+            </span>
+            <span class="video-card__title">{video.title[lang]}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>

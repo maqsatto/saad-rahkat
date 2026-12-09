@@ -1,0 +1,138 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import FloatingActions from '../components/FloatingActions.astro';
+import { getT, getLang, type Lang } from '../lib/i18n';
+import { partner } from '../lib/site';
+import { absoluteUrl, alternatePath, canonicalPath, homeAnchor } from '../lib/urls';
+
+interface Props {
+  lang?: Lang;
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  lang: langProp,
+  title,
+  description,
+  image = '/og-image.jpg',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const lang = getLang(langProp);
+const t = getT(lang);
+const pathname = Astro.url.pathname;
+const canonical = absoluteUrl(canonicalPath(pathname), Astro.site);
+const ruUrl = absoluteUrl(alternatePath(pathname, 'ru'), Astro.site);
+const kkUrl = absoluteUrl(alternatePath(pathname, 'kk'), Astro.site);
+const ogImage = absoluteUrl(image, Astro.site);
+
+const siteData = {
+  lang,
+  whatsapp: partner.whatsapp,
+  partnerName: partner.name[lang],
+  cart: t.cart,
+  a11y: t.a11y,
+  product: t.product,
+  paths: {
+    catalog: homeAnchor(lang, 'catalog'),
+  },
+};
+
+const safeJson = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang={lang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ru-KZ" href={ruUrl} />
+    <link rel="alternate" hreflang="kk-KZ" href={kkUrl} />
+    <link rel="alternate" hreflang="x-default" href={kkUrl} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+    />
+    <meta name="theme-color" content="#13251c" />
+    <meta name="color-scheme" content="light" />
+    <meta name="generator" content={Astro.generator} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link
+      rel="preload"
+      href="/fonts/manrope.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/lora.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`SAAD · ${partner.name[lang]}`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    <meta property="og:locale:alternate" content={lang === 'ru' ? 'kk_KZ' : 'ru_RU'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={safeJson(jsonLd)} />
+    )}
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">{t.a11y.skipToContent}</a>
+    <Header lang={lang} t={t} partner={partner} />
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <Footer lang={lang} t={t} partner={partner} />
+    <CartDrawer lang={lang} t={t} />
+    <FloatingActions t={t} partner={partner} />
+
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+    <script
+      type="application/json"
+      id="site-data"
+      set:html={safeJson(siteData)}
+    ></script>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

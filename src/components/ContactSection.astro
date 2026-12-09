@@ -1,0 +1,130 @@
+---
+import Icons from './Icons.astro';
+import { instagramLink, waLink } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+import type { Partner } from '../lib/site';
+import { homeAnchor } from '../lib/urls';
+
+interface Props {
+  lang: Lang;
+  t: any;
+  partner: Partner;
+}
+
+const { lang, t, partner } = Astro.props;
+const hasInstagram = Boolean(partner.instagram);
+const hasReferral = /^https:\/\//.test(partner.referralUrl || '');
+---
+
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact__grid">
+      <div>
+        <p class="eyebrow">{t.contact.eyebrow}</p>
+        <h2 class="contact__title" id="contact-title">{t.contact.title}</h2>
+        <p class="contact__lead">{t.contact.lead}</p>
+
+        <div class="contact__links">
+          <a
+            class="contact-link"
+            href={waLink(partner.whatsapp, t.contact.waText)}
+            target="_blank"
+            rel="noopener"
+          >
+            <span class="contact-link__label">{t.contact.phoneLabel}</span>
+            <span class="contact-link__value">{partner.phoneDisplay}</span>
+            <Icons name="whatsapp" size={16} />
+          </a>
+
+          {
+            hasInstagram && (
+              <a
+                class="contact-link"
+                href={instagramLink(partner.instagram)}
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="contact-link__label">Instagram</span>
+                <span class="contact-link__value">@{partner.instagram}</span>
+                <Icons name="instagram" size={16} />
+              </a>
+            )
+          }
+
+          {
+            hasReferral && (
+              <a
+                class="contact-link"
+                href={partner.referralUrl}
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="contact-link__label">{t.contact.register}</span>
+                <span class="contact-link__value">saadbeauty.com</span>
+                <Icons name="arrow-up-right" size={16} />
+              </a>
+            )
+          }
+
+          <a class="contact-link" href={partner.officialSite} target="_blank" rel="noopener">
+            <span class="contact-link__label">SAAD</span>
+            <span class="contact-link__value">{t.footer.official}</span>
+            <Icons name="external" size={16} />
+          </a>
+        </div>
+      </div>
+
+      <aside class="contact-note">
+        <img
+          class="contact-note__avatar"
+          src="/images/partner/partner-400.webp"
+          alt={partner.photo.alt[lang]}
+          width="82"
+          height="82"
+          loading="lazy"
+          decoding="async"
+        />
+        <blockquote>{partner.bio[lang]}</blockquote>
+        <p class="contact-note__author">{partner.name[lang]}</p>
+        <span class="contact-note__role">{partner.role[lang]} · {partner.city[lang]}</span>
+      </aside>
+    </div>
+
+    <div class="order-band">
+      <div class="order-band__grid">
+        <div>
+          <p class="eyebrow" style="color: var(--color-gold-soft); margin-bottom: 14px;">
+            {t.contact.eyebrow}
+          </p>
+          <h3>{t.contact.orderTitle}</h3>
+          <ol class="order-band__steps">
+            {
+              t.contact.steps.map((step: string, index: number) => (
+                <li class="order-step">
+                  <span class="order-step__number">{String(index + 1).padStart(2, '0')}</span>
+                  {step}
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <div class="order-band__action">
+          <a
+            class="btn btn--gold btn--full"
+            href={waLink(partner.whatsapp, t.contact.waText)}
+            target="_blank"
+            rel="noopener"
+          >
+            <Icons name="whatsapp" size={17} />
+            {t.contact.whatsapp}
+          </a>
+          <a class="btn btn--ghost-light btn--full" href={homeAnchor(lang, 'catalog')}>
+            {t.catalog.all}
+            <Icons name="arrow" size={16} />
+          </a>
+          <p class="order-band__note">{t.contact.responseNote}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

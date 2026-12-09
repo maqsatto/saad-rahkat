@@ -1,0 +1,85 @@
+---
+import Icons from './Icons.astro';
+import type { Partner, ProductModalData } from '../lib/site';
+
+interface Props {
+  t: any;
+  partner: Partner;
+  payload: ProductModalData[];
+}
+
+const { t, partner, payload } = Astro.props;
+const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
+---
+
+<dialog
+  class="product-dialog"
+  id="product-dialog"
+  aria-labelledby="product-modal-title"
+  data-product-dialog
+  data-whatsapp={partner.whatsapp.replace(/\D/g, '')}
+  data-consult-template={t.product.consultText}
+>
+  <div class="product-modal">
+    <button
+      class="product-modal__close"
+      type="button"
+      data-product-close
+      aria-label={t.a11y.closeDialog}
+    >
+      <Icons name="close" />
+    </button>
+
+    <div class="product-modal__media">
+      <img
+        src="/images/products/6-1200.webp"
+        alt=""
+        width="1200"
+        height="1200"
+        data-product-image
+      />
+    </div>
+
+    <div class="product-modal__body">
+      <span class="product-modal__category" data-product-category></span>
+      <h2 class="product-modal__name" id="product-modal-title" data-product-name></h2>
+      <p class="product-modal__price" data-product-price></p>
+      <p class="product-modal__price-note">{t.product.priceNote}</p>
+      <p class="product-modal__desc" data-product-desc></p>
+
+      <div class="product-buy product-modal__buy">
+        <div class="qty-stepper" data-qty data-dialog-qty>
+          <button type="button" data-qty-dec aria-label={t.a11y.decrease} disabled>−</button>
+          <span data-qty-value>1</span>
+          <button type="button" data-qty-inc aria-label={t.a11y.increase}>+</button>
+        </div>
+        <button
+          class="btn"
+          type="button"
+          data-add
+          data-product-add
+          data-qty-source="[data-dialog-qty] [data-qty-value]"
+        >
+          <Icons name="cart" size={16} />
+          {t.product.add}
+        </button>
+      </div>
+
+      <div class="product-links">
+        <a class="text-link" href="#" target="_blank" rel="noopener" data-product-ask>
+          <Icons name="whatsapp" size={14} />
+          {t.product.ask}
+        </a>
+      </div>
+
+      <div class="product-usage">
+        <h3>{t.product.usage}</h3>
+        <p data-product-usage></p>
+      </div>
+
+      <p class="product-disclaimer">{t.product.disclaimer}</p>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="product-data" set:html={safeJson}></script>

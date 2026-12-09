@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import About from '../../components/About.astro';
+import CatalogSection from '../../components/CatalogSection.astro';
+import ReviewsSection from '../../components/ReviewsSection.astro';
+import VideosSection from '../../components/VideosSection.astro';
+import PartnerSection from '../../components/PartnerSection.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { fillTemplate, getLang, getT, languages } from '../../lib/i18n';
+import { partner, reviews, videos } from '../../lib/site';
+import { instagramLink } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = getLang(Astro.params.lang);
+const t = getT(lang);
+const site = Astro.site ?? new URL('https://saad-partner.pages.dev');
+const homeUrl = new URL(`/${lang}/`, site).toString();
+const title = fillTemplate(t.meta.homeTitle, { partner: partner.name[lang] });
+const image = new URL('/images/partner/partner-800.webp', site).toString();
+
+const sameAs = [
+  partner.instagram ? instagramLink(partner.instagram) : null,
+  partner.telegram ? `https://t.me/${partner.telegram.replace(/^@/, '')}` : null,
+].filter(Boolean);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: `SAAD · ${partner.name[lang]}`,
+    url: homeUrl,
+    inLanguage: lang === 'kk' ? 'kk-KZ' : 'ru-KZ',
+    description: t.meta.homeDescription,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: partner.name[lang],
+    jobTitle: partner.role[lang],
+    description: partner.bio[lang],
+    image,
+    url: homeUrl,
+    knowsLanguage: ['ru', 'kk'],
+    sameAs,
+    worksFor: {
+      '@type': 'Organization',
+      name: 'SAAD',
+      url: partner.officialSite,
+    },
+  },
+];
+---
+
+<Base
+  lang={lang}
+  title={title}
+  description={t.meta.homeDescription}
+  jsonLd={jsonLd}
+>
+  <Hero lang={lang} t={t} partner={partner} />
+  <About lang={lang} t={t} partner={partner} />
+  <CatalogSection lang={lang} t={t} />
+  <ReviewsSection lang={lang} t={t} reviews={reviews} />
+  <VideosSection lang={lang} t={t} videos={videos} />
+  <PartnerSection lang={lang} t={t} partner={partner} />
+  <FaqSection t={t} partner={partner} />
+  <ContactSection lang={lang} t={t} partner={partner} />
+</Base>

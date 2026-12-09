@@ -1,0 +1,179 @@
+---
+import Icons from './Icons.astro';
+import ProductCard from './ProductCard.astro';
+import FeaturedProducts from './FeaturedProducts.astro';
+import ProductDialog from './ProductDialog.astro';
+import { countLabel, fillTemplate, waLink } from '../lib/i18n';
+import type { Lang } from '../lib/i18n';
+import {
+  categories,
+  getProductCategoryName,
+  partner,
+  productImage,
+  products,
+  type Product,
+  type ProductModalData,
+} from '../lib/site';
+
+interface Props {
+  lang: Lang;
+  t: any;
+}
+
+const { lang, t } = Astro.props;
+const initialLimit = 12;
+
+const payload: ProductModalData[] = products.map((product: Product) => ({
+  id: product.id,
+  slug: product.slug,
+  name: product.name[lang],
+  names: { ru: product.name.ru, kk: product.name.kk },
+  price: product.price,
+  category: getProductCategoryName(product, lang),
+  description: product.description?.[lang] ?? t.product.descriptionFallback,
+  usage: product.usage?.[lang] ?? t.product.usageFallback,
+  image: productImage(product.image, 1200),
+  image600: productImage(product.image, 600),
+  alt: product.name[lang],
+}));
+
+const remaining = Math.max(0, products.length - initialLimit);
+const moreLabel = fillTemplate(t.catalog.showMoreCount, { count: remaining });
+---
+
+<section class="section catalog-section" id="catalog" aria-labelledby="catalog-title">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <p class="eyebrow">{t.catalog.eyebrow}</p>
+        <h2 id="catalog-title">{t.catalog.title}</h2>
+        <p>{t.catalog.lead}</p>
+      </div>
+      <p class="catalog-count-note">
+        <strong>{products.length}</strong>
+        <span>
+          {countLabel(products.length, lang, {
+            one: t.catalog.countOne,
+            few: t.catalog.countFew,
+            many: t.catalog.countMany,
+          })}
+        </span>
+      </p>
+    </div>
+
+    <FeaturedProducts lang={lang} t={t} />
+
+    <div
+      class="catalog-onepage"
+      data-catalog
+      data-total={products.length}
+      data-found-template={t.search.found}
+      data-show-more-template={t.catalog.showMoreCount}
+      data-initial-limit={initialLimit}
+    >
+      <div class="catalog__layout">
+        <aside class="catalog-filters">
+          <div class="search-field">
+            <label class="sr-only" for="catalog-search">{t.search.label}</label>
+            <Icons name="search" size={16} />
+            <input
+              id="catalog-search"
+              type="search"
+              placeholder={t.search.placeholder}
+              autocomplete="off"
+              data-catalog-search
+            />
+          </div>
+
+          <div class="filter-group">
+            <p class="filter-group__label">{t.catalog.categoryLabel}</p>
+            <div class="filter-list" role="group" aria-label={t.catalog.filterLabel}>
+              <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">
+                <span>{t.catalog.all}</span>
+                <span class="filter-btn__count">{products.length}</span>
+              </button>
+              {
+                categories.map((category) => (
+                  <button
+                    class="filter-btn"
+                    type="button"
+                    data-filter={category.id}
+                    aria-pressed="false"
+                  >
+                    <span>{category.name[lang]}</span>
+                    <span class="filter-btn__count">{category.count}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="catalog-help">
+            <h3>{t.catalog.helpTitle}</h3>
+            <p>{t.catalog.helpText}</p>
+            <a
+              class="text-link"
+              href={waLink(partner.whatsapp, t.hero.waText)}
+              target="_blank"
+              rel="noopener"
+            >
+              <Icons name="whatsapp" size={14} />
+              {t.catalog.helpCta}
+            </a>
+          </div>
+        </aside>
+
+        <div class="catalog-main">
+          <div class="catalog-chips" aria-label={t.catalog.filterLabel}>
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">
+              {t.catalog.all}
+            </button>
+            {
+              categories.map((category) => (
+                <button class="chip" type="button" data-filter={category.id} aria-pressed="false">
+                  {category.name[lang]}
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="catalog-toolbar">
+            <p class="catalog-result" data-catalog-count aria-live="polite"></p>
+            <p class="catalog-note">{t.catalog.priceNote}</p>
+          </div>
+
+          <div class="catalog-grid" id="catalog-grid" data-catalog-grid>
+            {
+              products.map((product, index) => (
+                <ProductCard
+                  product={product}
+                  lang={lang}
+                  t={t}
+                  index={index}
+                  hidden={index >= initialLimit}
+                />
+              ))
+            }
+          </div>
+
+          <div class="catalog-more-wrap">
+            <button class="btn btn--light catalog-more" type="button" data-catalog-more>
+              {moreLabel}
+            </button>
+          </div>
+
+          <div class="catalog-empty" data-catalog-empty hidden>
+            <Icons class="catalog-empty__icon" name="leaf" size={40} />
+            <h3>{t.search.emptyTitle}</h3>
+            <p>{t.search.emptyText}</p>
+            <button class="btn btn--light" type="button" data-catalog-reset>
+              {t.search.reset}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ProductDialog t={t} partner={partner} payload={payload} />

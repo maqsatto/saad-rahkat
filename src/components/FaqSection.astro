@@ -1,0 +1,47 @@
+---
+import Icons from './Icons.astro';
+import { waLink } from '../lib/i18n';
+import type { Partner } from '../lib/site';
+
+interface Props {
+  t: any;
+  partner: Partner;
+}
+
+const { t, partner } = Astro.props;
+---
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="faq__grid">
+      <div class="faq__aside reveal">
+        <p class="eyebrow">{t.faq.eyebrow}</p>
+        <h2 id="faq-title">{t.faq.title}</h2>
+        <p>{t.faq.lead}</p>
+        <a
+          class="text-link"
+          href={waLink(partner.whatsapp, t.contact.waText)}
+          target="_blank"
+          rel="noopener"
+        >
+          <Icons name="whatsapp" size={14} />
+          {t.faq.cta}
+        </a>
+      </div>
+
+      <div class="faq__list">
+        {
+          t.faq.items.map((item: { q: string; a: string }, index: number) => (
+            <details class="faq__item" name="saad-faq" open={index === 0}>
+              <summary>
+                <span>{item.q}</span>
+                <span class="faq__icon" aria-hidden="true" />
+              </summary>
+              <div class="faq__answer">{item.a}</div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,85 @@
+---
+import Icons from './Icons.astro';
+import BotanicalBranch from './BotanicalBranch.astro';
+import type { Lang } from '../lib/i18n';
+import type { Partner } from '../lib/site';
+import { homeAnchor } from '../lib/urls';
+
+interface Props {
+  lang: Lang;
+  t: any;
+  partner: Partner;
+}
+
+const { lang, t, partner } = Astro.props;
+const photo = partner.photo;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <BotanicalBranch class="hero__ornament" />
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1 class="hero__title" id="hero-title">
+        {t.hero.titleBefore}{' '}
+        <em>{t.hero.titleEm}</em>{' '}
+        {t.hero.titleAfter}
+      </h1>
+      <p class="hero__lead">{t.hero.lead}</p>
+      <div class="hero__actions">
+        <a class="btn" href={homeAnchor(lang, 'catalog')}>
+          {t.hero.ctaCatalog}
+          <Icons name="arrow" size={16} />
+        </a>
+        <a class="text-link" href={homeAnchor(lang, 'about')}>
+          {t.hero.ctaAbout}
+          <Icons name="arrow" size={14} />
+        </a>
+      </div>
+      <p class="hero__note">{t.hero.photoNote}</p>
+    </div>
+
+    <figure class="hero__portrait">
+      <div class="hero__frame">
+        <picture>
+          <source
+            type="image/avif"
+            srcset={`${photo.base}-400.avif 400w, ${photo.base}-800.avif 800w`}
+            sizes="(max-width: 720px) 90vw, (max-width: 960px) 430px, 476px"
+          />
+          <source
+            type="image/webp"
+            srcset={`${photo.base}-400.webp 400w, ${photo.base}-800.webp 800w`}
+            sizes="(max-width: 720px) 90vw, (max-width: 960px) 430px, 476px"
+          />
+          <img
+            src={`${photo.base}-800.webp`}
+            alt={photo.alt[lang]}
+            width={photo.width}
+            height={photo.height}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+      <figcaption class="hero__portrait-caption">
+        <span class="hero__portrait-name">{partner.name[lang]}</span>
+        <span class="hero__portrait-role">{partner.role[lang]}<br />{partner.city[lang]}</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="container hero__facts">
+    <ul class="hero__facts-list">
+      {
+        t.hero.facts.map((fact: { value: string; label: string }) => (
+          <li class="hero__fact">
+            <strong>{fact.value}</strong>
+            <span>{fact.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
