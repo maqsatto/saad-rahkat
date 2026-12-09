@@ -2,7 +2,11 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const site = (process.env.SITE_URL || 'https://saad-partner.pages.dev').replace(/\/$/, '');
+const site = (
+  process.env.SITE_URL ||
+  process.env.CF_PAGES_URL ||
+  'https://saad-rahkat.pages.dev'
+).replace(/\/$/, '');
 
 export default defineConfig({
   site,

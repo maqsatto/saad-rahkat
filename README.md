@@ -119,7 +119,7 @@ scripts/
 SITE_URL=https://your-domain.kz npm run build
 ```
 
-или создайте `.env` по примеру `.env.example`.
+или создайте `.env` по примеру `.env.example`. Если переменная не задана, на Cloudflare Pages используется `CF_PAGES_URL`, иначе `https://saad-rahkat.pages.dev`.
 
 ---
 
