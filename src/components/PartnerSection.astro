@@ -2,17 +2,14 @@
 import Icons from './Icons.astro';
 import BotanicalBranch from './BotanicalBranch.astro';
 import { waLink } from '../lib/i18n';
-import type { Lang } from '../lib/i18n';
 import type { Partner } from '../lib/site';
-import { homeAnchor } from '../lib/urls';
 
 interface Props {
-  lang: Lang;
   t: any;
   partner: Partner;
 }
 
-const { lang, t, partner } = Astro.props;
+const { t, partner } = Astro.props;
 const hasReferral = /^https:\/\//.test(partner.referralUrl || '');
 ---
 
@@ -64,9 +61,14 @@ const hasReferral = /^https:\/\//.test(partner.referralUrl || '');
               <Icons name="arrow-up-right" size={16} />
             </a>
           ) : (
-            <a class="btn btn--gold btn--full" href={homeAnchor(lang, 'contact')}>
+            <a
+              class="btn btn--gold btn--full"
+              href={waLink(partner.whatsapp, t.partner.waText)}
+              target="_blank"
+              rel="noopener"
+            >
+              <Icons name="whatsapp" size={16} />
               {t.partner.cta}
-              <Icons name="arrow" size={16} />
             </a>
           )
         }

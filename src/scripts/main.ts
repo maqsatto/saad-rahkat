@@ -184,15 +184,17 @@ if (site) {
   const updateCounts = () => {
     const count = totalQty();
     $$<HTMLElement>('[data-cart-count]').forEach((badge) => {
-      badge.textContent = String(count);
-      badge.hidden = count === 0;
+      if (badge.textContent !== String(count)) badge.textContent = String(count);
+      if (badge.hidden !== (count === 0)) badge.hidden = count === 0;
     });
     const cartLabel =
       count > 0
         ? (site.a11y.openCartCount || site.a11y.openCart || '').replace('{count}', String(count))
         : site.a11y.openCart || '';
     $$<HTMLElement>('[data-cart-open]').forEach((button) => {
-      if (cartLabel) button.setAttribute('aria-label', cartLabel);
+      if (cartLabel && button.getAttribute('aria-label') !== cartLabel) {
+        button.setAttribute('aria-label', cartLabel);
+      }
     });
   };
 
@@ -505,13 +507,14 @@ if (site) {
   /* ------------------------------------------------------------------ */
   const catalogRoot = $<HTMLElement>('[data-catalog]');
   if (catalogRoot) {
-    const cards = $$<HTMLElement>('[data-product]', catalogRoot);
+    let cards = $$<HTMLElement>('[data-product]', catalogRoot);
     const filterButtons = $$<HTMLButtonElement>('[data-filter]', catalogRoot);
     const searchInput = $<HTMLInputElement>('[data-catalog-search]', catalogRoot);
     const result = $<HTMLElement>('[data-catalog-count]', catalogRoot);
     const empty = $<HTMLElement>('[data-catalog-empty]', catalogRoot);
     const grid = $<HTMLElement>('[data-catalog-grid]', catalogRoot);
     const moreButton = $<HTMLButtonElement>('[data-catalog-more]', catalogRoot);
+    const moreCardsTemplate = $<HTMLTemplateElement>('template[data-more-cards]', catalogRoot);
     const foundTemplate = catalogRoot.dataset.foundTemplate || 'Найдено: {count}';
     const moreTemplate = catalogRoot.dataset.showMoreTemplate || 'Показать ещё ({count})';
     const initialLimit = clamp(
@@ -523,6 +526,15 @@ if (site) {
     let activeFilter = 'all';
     let query = '';
     let limit = initialLimit;
+    let hydrated = !moreCardsTemplate;
+
+    const hydrateCards = () => {
+      if (hydrated || !moreCardsTemplate || !grid) return;
+      grid.append(moreCardsTemplate.content.cloneNode(true));
+      moreCardsTemplate.remove();
+      hydrated = true;
+      cards = $$<HTMLElement>('[data-product]', catalogRoot);
+    };
 
     const allowedFilters = new Set(filterButtons.map((button) => button.dataset.filter || 'all'));
 
@@ -554,27 +566,30 @@ if (site) {
         const isMatch = matchesCategory && matchesQuery;
         if (isMatch) matches += 1;
         const show = isMatch && (filtering || index < limit);
-        card.hidden = !show;
+        const shouldHide = !show;
+        if (card.hidden !== shouldHide) card.hidden = shouldHide;
       });
 
       filterButtons.forEach((button) => {
-        button.setAttribute(
-          'aria-pressed',
-          String((button.dataset.filter || 'all') === activeFilter),
-        );
+        const pressed = String((button.dataset.filter || 'all') === activeFilter);
+        if (button.getAttribute('aria-pressed') !== pressed) {
+          button.setAttribute('aria-pressed', pressed);
+        }
       });
 
       if (result) {
-        result.textContent = foundTemplate.replace('{count}', String(matches));
+        const label = foundTemplate.replace('{count}', String(matches));
+        if (result.textContent !== label) result.textContent = label;
       }
-      if (empty) empty.hidden = matches !== 0;
-      if (grid) grid.hidden = matches === 0;
+      if (empty && empty.hidden !== (matches !== 0)) empty.hidden = matches !== 0;
+      if (grid && grid.hidden !== (matches === 0)) grid.hidden = matches === 0;
 
       if (moreButton) {
         const showMore = !filtering && limit < matches;
-        moreButton.hidden = !showMore;
+        if (moreButton.hidden !== !showMore) moreButton.hidden = !showMore;
         if (showMore) {
-          moreButton.textContent = moreTemplate.replace('{count}', String(matches - limit));
+          const label = moreTemplate.replace('{count}', String(matches - limit));
+          if (moreButton.textContent !== label) moreButton.textContent = label;
         }
       }
 
@@ -594,18 +609,24 @@ if (site) {
 
     filterButtons.forEach((button) => {
       button.addEventListener('click', () => {
+        hydrateCards();
         activeFilter = button.dataset.filter || 'all';
         applyFilters(true);
       });
     });
 
     searchInput?.addEventListener('input', () => {
+      hydrateCards();
       query = searchInput.value;
+      if (query.trim() && activeFilter !== 'all') {
+        activeFilter = 'all';
+      }
       applyFilters(true);
     });
 
     $$<HTMLElement>('[data-catalog-reset]', catalogRoot).forEach((button) => {
       button.addEventListener('click', () => {
+        hydrateCards();
         activeFilter = 'all';
         query = '';
         if (searchInput) searchInput.value = '';
@@ -615,11 +636,23 @@ if (site) {
     });
 
     moreButton?.addEventListener('click', () => {
+      hydrateCards();
       limit += initialLimit;
       applyFilters(false);
     });
 
-    applyFilters(true);
+    if (requestedCategory || requestedQuery) {
+      hydrateCards();
+      applyFilters(true);
+    } else {
+      const total = parseInt(catalogRoot.dataset.total || '0', 10) || cards.length;
+      if (result) result.textContent = foundTemplate.replace('{count}', String(total));
+      if (moreButton) {
+        const remaining = Math.max(0, total - initialLimit);
+        moreButton.hidden = remaining === 0;
+        moreButton.textContent = moreTemplate.replace('{count}', String(remaining));
+      }
+    }
   }
 
   /* ------------------------------------------------------------------ */

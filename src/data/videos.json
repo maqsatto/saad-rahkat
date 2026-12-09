@@ -1,5 +1,5 @@
 {
-  "_note": "Video files and posters provided with the reference partner project. Replace with the partner's own or official SAAD videos if needed.",
+  "_note": "Все видео взяты с референс-сайта по указанию заказчика. Файлы загружаются только по клику.",
   "items": [
     {
       "id": "r1",
@@ -15,6 +15,24 @@
       "src": "/media/videos/r2.mp4"
     },
     {
+      "id": "r5",
+      "title": { "ru": "Зерек бала — заговорила", "kk": "Зерек бала — тілі шықты" },
+      "poster": "/media/videos/r5.webp",
+      "src": "/media/videos/r5.mp4"
+    },
+    {
+      "id": "r6",
+      "title": { "ru": "Честный отзыв мамы", "kk": "Ананың шынайы пікірі" },
+      "poster": "/media/videos/r6.webp",
+      "src": "/media/videos/r6.mp4"
+    },
+    {
+      "id": "r7",
+      "title": { "ru": "Витамины для детей", "kk": "Балаларға арналған витамин" },
+      "poster": "/media/videos/r7.webp",
+      "src": "/media/videos/r7.mp4"
+    },
+    {
       "id": "r3",
       "title": { "ru": "Хлорелла — кому нужна?", "kk": "Хлорелла — кімге керек?" },
       "poster": "/media/videos/r3.webp",
@@ -27,16 +45,22 @@
       "src": "/media/videos/r8.mp4"
     },
     {
-      "id": "r9",
-      "title": { "ru": "Халал-сертификаты", "kk": "Халал сертификаттары" },
-      "poster": "/media/videos/r9.webp",
-      "src": "/media/videos/r9.mp4"
-    },
-    {
       "id": "r10",
       "title": { "ru": "Цистанхе из Казахстана", "kk": "Қазақстаннан сұңғыла" },
       "poster": "/media/videos/r10.webp",
       "src": "/media/videos/r10.mp4"
+    },
+    {
+      "id": "r4",
+      "title": { "ru": "Хлорелла со склада", "kk": "Хлорелла — қоймадан" },
+      "poster": "/media/videos/r4.webp",
+      "src": "/media/videos/r4.mp4"
+    },
+    {
+      "id": "r9",
+      "title": { "ru": "Халал-сертификаты", "kk": "Халал сертификаттары" },
+      "poster": "/media/videos/r9.webp",
+      "src": "/media/videos/r9.mp4"
     }
   ]
 }

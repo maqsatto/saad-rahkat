@@ -8,3 +8,7 @@ dist/
 .DS_Store
 Thumbs.db
 assets-src/contact-sheet.jpg
+.vercel/
+
+.lighthouse-*.json
+

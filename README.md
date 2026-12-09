@@ -69,20 +69,20 @@ scripts/
 
 ```json
 "name": { "ru": "Рахат Кошербаева", "kk": "Рахат Кошербаева" },
-"whatsapp": "77000000000",
-"phoneDisplay": "+7 700 000 00 00",
+"whatsapp": "77011932664",
+"phoneDisplay": "+7 701 193 2664",
 "instagram": "",
-"referralUrl": "https://saadbeauty.com/authentication/register"
+"referralUrl": ""
 ```
 
-- `whatsapp` — **только цифры**, без `+`, пробелов и скобок.
+- `whatsapp` — **только цифры**, без `+`, пробелов и скобок. Сейчас указан реальный номер.
 - `phoneDisplay` — как номер показывать на сайте.
-- `instagram` — без `@`; если пусто, ссылка не рендерится.
-- `referralUrl` — персональная ссылка партнёра с `?ref=...` (сейчас стоит общая регистрация SAAD, без зачёта партнёру).
+- `instagram` — без `@`; сейчас пусто, ссылка не рендерится.
+- `referralUrl` — персональная ссылка партнёра с `?ref=...`; сейчас пусто. Пока поле пустое, кнопка «Стать партнёром» ведёт в WhatsApp.
 - `bio` и `role` — тексты на двух языках.
 - `photo` — база пути к фото; замените `public/images/partner/partner-800.webp` и `partner-400.webp` (портрет 4:5). Исходник: `assets-src/partner-specialist-2.jpg`, затем `npm run optimize:images`.
 
-> Контакты в репозитории — **placeholders**. Перед публикацией обязательно заменить номер, Instagram и реферальную ссылку.
+> WhatsApp уже рабочий. Instagram и реферальная ссылка отсутствуют — при появлении добавьте в `partner.json`.
 
 ---
 
@@ -119,28 +119,32 @@ scripts/
 SITE_URL=https://your-domain.kz npm run build
 ```
 
-или создайте `.env` по примеру `.env.example`. Если переменная не задана, на Cloudflare Pages используется `CF_PAGES_URL`, иначе `https://saad-rahkat.pages.dev`.
+или создайте `.env` по примеру `.env.example`. Если переменная не задана, на Vercel используется `VERCEL_PROJECT_PRODUCTION_URL`, иначе `https://saad-rahkat.vercel.app`.
 
 ---
 
-## Деплой на Cloudflare Pages
+## Деплой на Vercel
 
-1. Подключите репозиторий `maqsatto/saad-rahkat`.
-2. Build command: `npm run build`
-3. Build output directory: `dist`
-4. Node version: **22.23.4+**
-5. Environment variable: `SITE_URL=https://ваш-домен` (после привязки домена).
-6. `public/_redirects` отправляет `/` на `/kk/`; `public/_headers` задаёт кэш и security headers.
+1. Импортируйте репозиторий `maqsatto/saad-rahkat` на [vercel.com/new](https://vercel.com/new).
+2. Framework Preset: **Astro** (определится автоматически).
+3. Build command: `npm run build`
+4. Output directory: `dist`
+5. Node.js: **22.23.4+**
+6. Environment variable: `SITE_URL=https://ваш-домен` — только после привязки кастомного домена; на `*.vercel.app` можно не задавать.
+7. `vercel.json` уже содержит редирект `/` → `/kk/` и security/cache headers.
 
 После деплоя проверьте `https://домен/kk/`, `/ru/`, `/robots.txt`, `/sitemap-index.xml`.
+
+Сайт также собирается на Cloudflare Pages (build `npm run build`, output `dist`); для Cloudflare уже лежат `public/_redirects` и `public/_headers`.
 
 ---
 
 ## Важно
 
-- **Контакты** — placeholders, заменить.
-- **Отзывы и видео** взяты из референс-проекта как демо-контент. Перед публикацией получите согласие людей и проверьте формулировки; при необходимости замените файлы в `src/data/reviews.json`, `public/media/videos/` и `src/data/videos.json`.
-- **Цены** могут меняться; на сайте есть дисклеймер, актуальную стоимость партнёр подтверждает в WhatsApp.
+- **WhatsApp** — реальный номер уже указан.
+- **Instagram и реферальная ссылка** — отсутствуют; поля пустые. При появлении добавить в `src/data/partner.json`.
+- **Отзывы и видео** взяты с референс-сайта по указанию заказчика. Перед публикацией получите согласие людей и проверьте формулировки; при необходимости замените файлы в `src/data/reviews.json`, `public/media/videos/` и `src/data/videos.json`.
+- **Цены** взяты с референс-сайта; сверьте с официальным каталогом SAAD перед запуском.
 - **БАД** не является лекарством; дисклеймеры уже есть в каталоге, карточке и подвале.
 - Сайт — персональный сайт независимого партнёра, а не официальный сайт SAAD. Это указано в подвале.
 
@@ -151,9 +155,9 @@ SITE_URL=https://your-domain.kz npm run build
 - `npm run check` — без ошибок типов и предупреждений.
 - `npm run check:i18n` — ключи RU/KK совпадают, все описания и инструкции товаров переведены.
 - `npm run build` — статическая сборка, маршруты `/`, `/kk/`, `/ru/`, `/404.html`.
-- Lighthouse mobile (Chrome, throttling): **Performance 95, Accessibility 100, Best Practices 100, SEO 100**, LCP ~1.1s, CLS 0.
+- Lighthouse mobile: Accessibility 100, Best Practices 100, SEO 100. Performance 95 на чистом прогоне; локальные повторные прогоны на загруженной машине дают 84–90, финальную цифру перепроверить на Vercel.
 - Desktop 1000px: hero, каталог, фильтры, карточка товара, корзина, переключение языка.
-- Mobile 390×700: hero, каталог, фильтры, мобильное меню, корзина, карточка товара, отзывы, партнёрская программа, контакты.
+- Mobile 390×700: hero, каталог, фильтры, мобильное меню, корзина, карточка товара, отзывы (12), видео (10), партнёрская программа, контакты.
 - Проверено: «Показать ещё», поиск, фильтры, добавление в корзину, переключение RU/KK с сохранением корзины.
 
 Подробный список следующих шагов — в **[TASKS.md](./TASKS.md)**.

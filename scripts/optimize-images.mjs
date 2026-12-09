@@ -89,7 +89,7 @@ async function heroImages() {
 
 async function videos() {
   await ensure(path.join(PUBLIC, 'media', 'videos'));
-  const ids = ['r1', 'r2', 'r3', 'r8', 'r9', 'r10'];
+  const ids = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'r10'];
   for (const id of ids) {
     await sharp(path.join(SRC, 'video', `${id}.jpg`))
       .resize(720, 1280, { fit: 'cover' })

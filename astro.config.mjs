@@ -2,10 +2,16 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const vercelSite = vercelHost
+  ? `https://${vercelHost.replace(/^https?:\/\//, '')}`
+  : undefined;
+
 const site = (
   process.env.SITE_URL ||
+  vercelSite ||
   process.env.CF_PAGES_URL ||
-  'https://saad-rahkat.pages.dev'
+  'https://saad-rahkat.vercel.app'
 ).replace(/\/$/, '');
 
 export default defineConfig({

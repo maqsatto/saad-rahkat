@@ -39,6 +39,8 @@ const payload: ProductModalData[] = products.map((product: Product) => ({
 
 const remaining = Math.max(0, products.length - initialLimit);
 const moreLabel = fillTemplate(t.catalog.showMoreCount, { count: remaining });
+const initialProducts = products.slice(0, initialLimit);
+const moreProducts = products.slice(initialLimit);
 ---
 
 <section class="section catalog-section" id="catalog" aria-labelledby="catalog-title">
@@ -144,17 +146,30 @@ const moreLabel = fillTemplate(t.catalog.showMoreCount, { count: remaining });
 
           <div class="catalog-grid" id="catalog-grid" data-catalog-grid>
             {
-              products.map((product, index) => (
+              initialProducts.map((product, index) => (
                 <ProductCard
                   product={product}
                   lang={lang}
                   t={t}
                   index={index}
-                  hidden={index >= initialLimit}
                 />
               ))
             }
           </div>
+
+          <template data-more-cards>
+            {
+              moreProducts.map((product, index) => (
+                <ProductCard
+                  product={product}
+                  lang={lang}
+                  t={t}
+                  index={initialLimit + index}
+                  hidden
+                />
+              ))
+            }
+          </template>
 
           <div class="catalog-more-wrap">
             <button class="btn btn--light catalog-more" type="button" data-catalog-more>
