@@ -1079,7 +1079,7 @@ ol {
 .category-row__thumb {
   width: 72px;
   height: 72px;
-  background: #f7f3eb;
+  background: var(--color-cream);
   overflow: hidden;
 }
 
@@ -1144,7 +1144,7 @@ ol {
   padding: 0;
   width: 100%;
   text-align: left;
-  background: #f7f3eb;
+  background: var(--color-cream);
   overflow: hidden;
   cursor: pointer;
 }
@@ -2451,7 +2451,7 @@ button.product-card__media {
 .product-gallery {
   position: sticky;
   top: calc(var(--header-h) + 28px);
-  background: #f7f3eb;
+  background: var(--color-paper);
   aspect-ratio: 1;
   overflow: hidden;
 }
@@ -2771,7 +2771,7 @@ dialog::backdrop {
 .cart-item__media {
   width: 74px;
   height: 74px;
-  background: #f7f3eb;
+  background: var(--color-paper);
   overflow: hidden;
 }
 
@@ -3007,7 +3007,7 @@ dialog::backdrop {
 .product-modal__media {
   position: relative;
   min-height: 420px;
-  background: #f7f3eb;
+  background: var(--color-paper);
 }
 
 .product-modal__media img {

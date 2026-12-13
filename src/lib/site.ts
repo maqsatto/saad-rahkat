@@ -128,11 +128,11 @@ export function getProductBySlug(slug: string): Product | undefined {
 }
 
 export function productImage(id: number | string, width: 600 | 1200 = 600): string {
-  return `/images/products/${id}-${width}.webp`;
+  return `/images/products/${id}-${width}.webp?v=2`;
 }
 
 export function productImageAvif(id: number | string, width: 600 | 1200 = 600): string {
-  return `/images/products/${id}-${width}.avif`;
+  return `/images/products/${id}-${width}.avif?v=2`;
 }
 
 export function partnerImage(width: 400 | 800 = 800, format: 'webp' | 'avif' = 'webp'): string {
