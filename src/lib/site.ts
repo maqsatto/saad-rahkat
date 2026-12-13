@@ -52,6 +52,17 @@ export interface PartnerPhoto {
   alt: LocalizedText;
 }
 
+export interface PartnerLocation {
+  city: LocalizedText;
+  employee: string;
+  phone: string;
+  phoneDigits: string;
+  address: LocalizedText;
+  hours: LocalizedText;
+  lunch: LocalizedText;
+  dayOff: LocalizedText;
+}
+
 export interface Partner {
   name: LocalizedText;
   shortName: LocalizedText;
@@ -67,6 +78,7 @@ export interface Partner {
   email: string;
   referralUrl: string;
   officialSite: string;
+  locations?: PartnerLocation[];
 }
 
 export interface ProductModalData {

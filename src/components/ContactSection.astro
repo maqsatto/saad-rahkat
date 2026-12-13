@@ -14,6 +14,7 @@ interface Props {
 const { lang, t, partner } = Astro.props;
 const hasInstagram = Boolean(partner.instagram);
 const hasReferral = /^https:\/\//.test(partner.referralUrl || '');
+const locations = partner.locations ?? [];
 ---
 
 <section class="section contact" id="contact" aria-labelledby="contact-title">
@@ -89,6 +90,64 @@ const hasReferral = /^https:\/\//.test(partner.referralUrl || '');
         <span class="contact-note__role">{partner.role[lang]} · {partner.city[lang]}</span>
       </aside>
     </div>
+
+    {
+      locations.length > 0 && (
+        <section class="locations" aria-labelledby="locations-title">
+          <div class="locations__intro">
+            <p class="eyebrow">{t.locations.eyebrow}</p>
+            <h3 id="locations-title">{t.locations.title}</h3>
+            <p>{t.locations.lead}</p>
+          </div>
+
+          <div class="locations__list">
+            {locations.map((location) => (
+              <article class="location">
+                <div class="location__top">
+                  <h4>{location.city[lang]}</h4>
+                  <p>
+                    <span>{t.locations.employeeLabel}</span>
+                    <strong>{location.employee}</strong>
+                  </p>
+                </div>
+
+                <dl class="location__details">
+                  <div class="location__detail">
+                    <dt>{t.locations.phoneLabel}</dt>
+                    <dd>
+                      <a
+                        class="location__phone"
+                        href={`tel:${location.phoneDigits.replace(/\D/g, '')}`}
+                        aria-label={`${t.locations.call}: ${location.phone}`}
+                      >
+                        <Icons name="phone" size={14} />
+                        {location.phone}
+                      </a>
+                    </dd>
+                  </div>
+                  <div class="location__detail">
+                    <dt>{t.locations.addressLabel}</dt>
+                    <dd>{location.address[lang]}</dd>
+                  </div>
+                  <div class="location__detail">
+                    <dt>{t.locations.hoursLabel}</dt>
+                    <dd>{location.hours[lang]}</dd>
+                  </div>
+                  <div class="location__detail">
+                    <dt>{t.locations.lunchLabel}</dt>
+                    <dd>{location.lunch[lang]}</dd>
+                  </div>
+                  <div class="location__detail">
+                    <dt>{t.locations.dayOffLabel}</dt>
+                    <dd>{location.dayOff[lang]}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+        </section>
+      )
+    }
 
     <div class="order-band">
       <div class="order-band__grid">
