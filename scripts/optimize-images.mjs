@@ -6,7 +6,7 @@ const ROOT = process.cwd();
 const SRC = path.join(ROOT, 'assets-src');
 const PUBLIC = path.join(ROOT, 'public');
 
-const CREAM = { r: 247, g: 243, b: 235, alpha: 1 };
+const WHITE = { r: 255, g: 255, b: 255, alpha: 1 };
 const FOREST = { r: 19, g: 37, b: 28, alpha: 1 };
 
 async function ensure(dir) {
@@ -29,7 +29,8 @@ async function productImage(id) {
   const input = path.join(SRC, 'products', `${id}.jpg`);
   const meta = await sharp(input).metadata();
 
-  // Trim the white studio background, then center the product on a warm square.
+  // Trim the white studio background, then center the product on a clean white square.
+  // The site removes the white with mix-blend-mode: multiply over the cream background.
   let trimmedBuffer;
   try {
     trimmedBuffer = await sharp(input)
@@ -52,9 +53,9 @@ async function productImage(id) {
     .toBuffer();
 
   const canvas = await sharp({
-    create: { width: 1200, height: 1200, channels: 3, background: CREAM },
+    create: { width: 1200, height: 1200, channels: 3, background: WHITE },
   })
-    .composite([{ input: inner, gravity: 'center', blend: 'multiply' }])
+    .composite([{ input: inner, gravity: 'center' }])
     .png()
     .toBuffer();
 

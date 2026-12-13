@@ -12,9 +12,9 @@ const reference = JSON.parse(
 );
 
 const categories = [
+  { id: 'tea', name: { ru: 'Фиточаи и чай', kk: 'Фитошайлар және шай' }, short: { ru: 'Сұңғыла, травы, чай', kk: 'Сұңғыла, шөптер, шай' }, cover: 4 },
   { id: 'wellness', name: { ru: 'Витамины и БАД', kk: 'Витаминдер және БАД' }, short: { ru: 'Поддержка изнутри', kk: 'Ағзаны іштен қолдау' }, cover: 6 },
   { id: 'beauty', name: { ru: 'Красота и уход', kk: 'Сұлулық және күтім' }, short: { ru: 'SFB: лицо, тело, волосы', kk: 'SFB: бет, дене, шаш' }, cover: 16 },
-  { id: 'tea', name: { ru: 'Фиточаи и чай', kk: 'Фитошайлар және шай' }, short: { ru: 'Сұңғыла, травы, чай', kk: 'Сұңғыла, шөптер, шай' }, cover: 4 },
   { id: 'kids', name: { ru: 'Детям', kk: 'Балаларға' }, short: { ru: 'Витамины и мармелад', kk: 'Витаминдер мен мармелад' }, cover: 37 },
   { id: 'aime', name: { ru: 'AiMe', kk: 'AiMe' }, short: { ru: 'Женская гигиена', kk: 'Әйелдер гигиенасы' }, cover: 5 },
   { id: 'home', name: { ru: 'Для дома', kk: 'Үйге' }, short: { ru: 'Чистота и уход', kk: 'Тазалық және күтім' }, cover: 25 },
@@ -248,7 +248,20 @@ const kkUsage = {
   55: 'Шайқап, аяқ киімге жағып, құрғақ шүберекпен сүртіңіз.',
 };
 
-const featuredIds = new Set([6, 4, 16, 37]);
+const featuredIds = new Set([6, 4, 31, 32]);
+
+// Showcase order: Chlorella, Long Life, all teas, then the rest.
+const productOrder = [
+  6, 4,
+  20, 31, 32, 33, 45, 54, 60,
+  30, 51, 52, 53, 34, 35, 36,
+  1, 11, 12, 13, 14, 15, 16, 17, 18, 21, 22, 23, 28, 29, 39, 40, 41, 47, 63, 64, 65, 66, 67, 68,
+  37, 38, 62,
+  5, 7, 9,
+  24, 25, 26, 27, 46, 55, 56, 57, 58,
+  44, 48, 49, 59, 69, 70,
+];
+const orderIndex = new Map(productOrder.map((id, index) => [id, index]));
 
 const products = reference.PRODUCTS.map((product) => {
   const category = categoryById[product.id];
@@ -270,6 +283,10 @@ const products = reference.PRODUCTS.map((product) => {
     featured: featuredIds.has(product.id),
   };
 });
+
+products.sort(
+  (a, b) => (orderIndex.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (orderIndex.get(b.id) ?? Number.MAX_SAFE_INTEGER),
+);
 
 const payload = {
   updatedAt: '2026-12-07',

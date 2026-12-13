@@ -1087,6 +1087,7 @@ ol {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
   transition: transform 0.4s var(--ease-out);
 }
 
@@ -1154,6 +1155,7 @@ ol {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
   padding: clamp(24px, 5vw, 64px);
   transition: transform 0.6s var(--ease-out);
 }
@@ -1262,7 +1264,7 @@ button.product-card__media {
   position: relative;
   display: block;
   aspect-ratio: 1;
-  background: #f7f3eb;
+  background: var(--color-cream);
   overflow: hidden;
 }
 
@@ -1270,6 +1272,7 @@ button.product-card__media {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
   transition: transform 0.55s var(--ease-out);
 }
 
@@ -2457,6 +2460,7 @@ button.product-card__media {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
   padding: clamp(20px, 4vw, 54px);
 }
 
@@ -2775,6 +2779,7 @@ dialog::backdrop {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .cart-item__name {
@@ -3009,6 +3014,7 @@ dialog::backdrop {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  mix-blend-mode: multiply;
   padding: clamp(20px, 4vw, 52px);
 }
 

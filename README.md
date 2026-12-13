@@ -90,8 +90,9 @@ scripts/
 ## Каталог, фото, цены
 
 - Данные товаров: `src/data/catalog.json`. Цены — снимок каталога SAAD от **07.12.2026**; перед запуском сверьте с официальным каталогом.
-- Фото товаров: `assets-src/products/{id}.jpg` → `npm run optimize:images` создаёт `public/images/products/{id}-{600,1200}.{avif,webp}`.
-- `scripts/build-catalog.mjs` — генератор `catalog.json` из `assets-src/reference.json` (категории, слаги, казахские названия). **Если правите `catalog.json` вручную, не запускайте генератор** — он перезапишет файл.
+- Порядок витрины: **Chlorella → Long Life → все чаи → остальные БАД → красота → дети → AiMe → дом → подарки**. Задаётся в `productOrder` в `scripts/build-catalog.mjs`.
+- Фото товаров: `assets-src/products/{id}.jpg` → `npm run optimize:images` создаёт `public/images/products/{id}-{600,1200}.{avif,webp}`. Фото на белом фоне; белый убирается через `mix-blend-mode: multiply` на кремовых подложках.
+- `scripts/build-catalog.mjs` — генератор `catalog.json` из `assets-src/reference.json` (категории, слаги, казахские названия, порядок витрины). **Если правите `catalog.json` вручную, не запускайте генератор** — он перезапишет файл.
 - Новый товар: добавьте его в `catalog.json`, положите фото `{id}.jpg` в `assets-src/products/`, запустите `npm run optimize:images`.
 - После правок каталога: `npm run check:i18n`.
 
